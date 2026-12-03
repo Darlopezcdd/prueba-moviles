@@ -1,6 +1,7 @@
 ﻿<?xml version="1.0" encoding="utf-8" ?>
 <ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
              xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PruebaMoviles.Models"
              x:Class="PruebaMoviles.MainPage"
              Title="Detalle - Estudiante">
 
@@ -40,6 +41,28 @@
             <Button x:Name="cmdBorrar" Text="Borrar Estudiante" BackgroundColor="#C62828" TextColor="White" Clicked="cmdBorrar_Clicked" />
             <Button x:Name="cmdLimpiar" Text="Limpiar Campos" BackgroundColor="#546E7A" TextColor="White" Clicked="cmdLimpiar_Clicked" />
 
+            <Label x:Name="MateriasHeaderLabel" Text="Materias del estudiante (0):" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <CollectionView
+                x:Name="MateriasCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="MateriasCollectionView_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin materias registradas para este estudiante." Opacity="0.6" Padding="8" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Materia">
+                        <Border Padding="12,8" Margin="0,4" StrokeShape="RoundRectangle 8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding NombreMateria}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Detalle}" FontSize="13" Opacity="0.8" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdNuevaMateria" Text="+ Nueva Materia" BackgroundColor="#00695C" TextColor="White" Clicked="cmdNuevaMateria_Clicked" />
             <Button x:Name="cmdVolver" Text="Volver a la página de Carreras" Clicked="cmdVolver_Clicked" />
 
         </VerticalStackLayout>

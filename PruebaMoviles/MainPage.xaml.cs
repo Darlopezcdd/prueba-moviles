@@ -6,7 +6,9 @@ namespace PruebaMoviles
 {
     public partial class MainPage : ContentPage
     {
+        private const string NombreBaseDatos = "gestion_utn.db";
         private readonly Estudiantes _estudiantes;
+        private readonly Materias _materias;
 
         public MainPage() : this(null, null)
         {
@@ -15,7 +17,8 @@ namespace PruebaMoviles
         public MainPage(Estudiante? estudiante, string? carreraPorDefecto = null)
         {
             InitializeComponent();
-            _estudiantes = new Estudiantes("gestion_utn.db");
+            _estudiantes = new Estudiantes(NombreBaseDatos);
+            _materias = new Materias(NombreBaseDatos);
 
             if (estudiante != null)
             {
@@ -28,12 +31,31 @@ namespace PruebaMoviles
                 SemestreEntry.Text = estudiante.Semestre.ToString();
                 PromedioEntry.Text = estudiante.Promedio.ToString(CultureInfo.InvariantCulture);
                 CarreraEntry.Text = estudiante.Carrera;
+                CargarMateriasDelEstudiante(estudiante.Cedula);
             }
             else
             {
                 // modo creacion
                 LimpiarFormulario(carreraPorDefecto);
             }
+        }
+
+        protected override void OnAppearing()
+        {
+            base.OnAppearing();
+
+            string cedula = CedulaEntry.Text?.Trim() ?? string.Empty;
+            if (!string.IsNullOrWhiteSpace(cedula))
+            {
+                CargarMateriasDelEstudiante(cedula);
+            }
+        }
+
+        private void CargarMateriasDelEstudiante(string cedula)
+        {
+            List<Materia> lista = _materias.LeerPorEstudiante(cedula);
+            MateriasCollectionView.ItemsSource = lista;
+            MateriasHeaderLabel.Text = $"Materias del estudiante ({lista.Count}):";
         }
 
         private static bool TryParseDouble(string? texto, out double valor)
@@ -57,6 +79,8 @@ namespace PruebaMoviles
             SemestreEntry.Text = string.Empty;
             PromedioEntry.Text = string.Empty;
             CarreraEntry.Text = carreraPorDefecto ?? string.Empty;
+            MateriasCollectionView.ItemsSource = new List<Materia>();
+            MateriasHeaderLabel.Text = "Materias del estudiante (0):";
         }
 
         private async void cmdCrear_Clicked(object? sender, EventArgs e)
@@ -107,6 +131,7 @@ namespace PruebaMoviles
 
                 CedulaEntry.IsReadOnly = true;
                 CedulaEntry.Opacity = 0.7;
+                CargarMateriasDelEstudiante(cedula);
                 await DisplayAlertAsync("Éxito", "Estudiante creado con éxito.", "OK");
             }
             catch (Exception ex)
@@ -138,6 +163,7 @@ namespace PruebaMoviles
                     SemestreEntry.Text = estudiante.Semestre.ToString();
                     PromedioEntry.Text = estudiante.Promedio.ToString(CultureInfo.InvariantCulture);
                     CarreraEntry.Text = estudiante.Carrera;
+                    CargarMateriasDelEstudiante(estudiante.Cedula);
                 }
                 else
                 {
@@ -209,7 +235,7 @@ namespace PruebaMoviles
 
                 bool confirmar = await DisplayAlertAsync(
                     "Confirmar",
-                    $"¿Seguro que desea eliminar al estudiante con cédula {cedula}?",
+                    $"¿Seguro que desea eliminar al estudiante con cédula {cedula} y sus materias asociadas?",
                     "Sí, eliminar",
                     "Cancelar");
 
@@ -218,6 +244,7 @@ namespace PruebaMoviles
                 bool eliminado = _estudiantes.Eliminar(cedula);
                 if (eliminado)
                 {
+                    _materias.EliminarPorEstudiante(cedula);
                     LimpiarFormulario();
                     await DisplayAlertAsync("Éxito", "Estudiante eliminado con éxito.", "OK");
                 }
@@ -230,6 +257,29 @@ namespace PruebaMoviles
             {
                 await DisplayAlertAsync("Error", "Error al borrar el estudiante. " + ex.Message, "OK");
             }
+        }
+
+        private async void MateriasCollectionView_SelectionChanged(object? sender, SelectionChangedEventArgs e)
+        {
+            if (e.CurrentSelection.FirstOrDefault() is not Materia materiaSeleccionada)
+            {
+                return;
+            }
+
+            MateriasCollectionView.SelectedItem = null;
+            await Navigation.PushAsync(new MateriaPage(materiaSeleccionada));
+        }
+
+        private async void cmdNuevaMateria_Clicked(object? sender, EventArgs e)
+        {
+            string cedula = CedulaEntry.Text?.Trim() ?? string.Empty;
+            if (!EsCedulaValida(cedula) || !_estudiantes.ExisteCedula(cedula))
+            {
+                await DisplayAlertAsync("Validación", "Primero guarde o cargue un estudiante válido para asignarle materias.", "OK");
+                return;
+            }
+
+            await Navigation.PushAsync(new MateriaPage(null, cedula));
         }
 
         private void cmdLimpiar_Clicked(object? sender, EventArgs e)

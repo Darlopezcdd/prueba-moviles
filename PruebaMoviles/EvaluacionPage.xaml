@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PruebaMoviles.EvaluacionPage"
+             Title="Evaluación (30/30/30/10)">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,16" Spacing="12">
+
+            <Label
+                Text="EVALUACIÓN PONDERADA UTN"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="22"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label
+                x:Name="MateriaTituloLabel"
+                Text="Materia"
+                FontSize="15"
+                Opacity="0.8"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Id de la evaluación (automático)" Keyboard="Numeric" />
+
+            <Label Text="Parcial / Periodo" />
+            <Entry x:Name="ParcialEntry" Placeholder="Ej. Parcial 1, Parcial 2" />
+
+            <Label Text="Exámenes — 30% (0 a 10)" FontAttributes="Bold" />
+            <Entry x:Name="ExamenesEntry" Placeholder="Ej. 8.5" Keyboard="Numeric" TextChanged="Nota_TextChanged" />
+
+            <Label Text="Pruebas — 30% (0 a 10)" FontAttributes="Bold" />
+            <Entry x:Name="PruebasEntry" Placeholder="Ej. 9.0" Keyboard="Numeric" TextChanged="Nota_TextChanged" />
+
+            <Label Text="Tareas — 30% (0 a 10)" FontAttributes="Bold" />
+            <Entry x:Name="TareasEntry" Placeholder="Ej. 9.5" Keyboard="Numeric" TextChanged="Nota_TextChanged" />
+
+            <Label Text="Foros — 10% (0 a 10)" FontAttributes="Bold" />
+            <Entry x:Name="ForosEntry" Placeholder="Ej. 10.0" Keyboard="Numeric" TextChanged="Nota_TextChanged" />
+
+            <Border Padding="12" StrokeShape="RoundRectangle 8" Margin="0,4">
+                <VerticalStackLayout Spacing="4">
+                    <Label x:Name="NotaTotalLabel" Text="Nota Total: 0.00 / 10" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                    <Label x:Name="EstadoLabel" Text="Estado: —" FontSize="14" HorizontalOptions="Center" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button x:Name="cmdCrear" Text="Guardar Evaluación" BackgroundColor="#2E7D32" TextColor="White" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Evaluación" BackgroundColor="#1565C0" TextColor="White" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Evaluación" BackgroundColor="#C62828" TextColor="White" Clicked="cmdBorrar_Clicked" />
+            <Button x:Name="cmdVolver" Text="Volver a la Materia" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

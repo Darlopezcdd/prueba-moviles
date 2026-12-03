@@ -1,0 +1,68 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PruebaMoviles.Models"
+             x:Class="PruebaMoviles.MateriaPage"
+             Title="Detalle - Materia">
+
+    <ScrollView>
+        <VerticalStackLayout Padding="30,16" Spacing="14">
+
+            <Label
+                Text="GESTIÓN DE MATERIAS"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Id de la materia (automático)" Keyboard="Numeric" />
+
+            <Label Text="Cédula del Estudiante" FontAttributes="Bold" />
+            <Entry x:Name="EstudianteCedulaEntry" Placeholder="Cédula del estudiante" Keyboard="Numeric" MaxLength="10" />
+
+            <Label Text="Nombre de la Materia" />
+            <Entry x:Name="NombreMateriaEntry" Placeholder="Ej. Aplicaciones Móviles" />
+
+            <Label Text="Docente" />
+            <Entry x:Name="DocenteEntry" Placeholder="Ej. Ing. Diego Trejo" />
+
+            <Label Text="Nota Final (0 - 10) — se actualiza con las evaluaciones" />
+            <Entry x:Name="NotaFinalEntry" Placeholder="Ej. 9.5 (o deja 0 y agrega evaluaciones)" Keyboard="Numeric" />
+
+            <Label Text="Estado (automático: >= 7 Aprobado)" />
+            <Entry x:Name="EstadoEntry" Placeholder="Aprobado / Reprobado" IsReadOnly="True" Opacity="0.7" />
+
+            <Button x:Name="cmdCrear" Text="Insertar Materia" BackgroundColor="#2E7D32" TextColor="White" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdLeer" Text="Buscar por Id" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Materia" BackgroundColor="#1565C0" TextColor="White" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Materia" BackgroundColor="#C62828" TextColor="White" Clicked="cmdBorrar_Clicked" />
+
+            <Label x:Name="EvaluacionesHeaderLabel" Text="Evaluaciones 30/30/30/10 (0):" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <CollectionView
+                x:Name="EvaluacionesCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="EvaluacionesCollectionView_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin evaluaciones registradas para esta materia." Opacity="0.6" Padding="8" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Evaluacion">
+                        <Border Padding="12,8" Margin="0,4" StrokeShape="RoundRectangle 8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding ResumenTotal}" FontAttributes="Bold" FontSize="15" />
+                                <Label Text="{Binding Desglose}" FontSize="12" Opacity="0.8" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdNuevaEvaluacion" Text="+ Nueva Evaluación (30/30/30/10)" BackgroundColor="#00695C" TextColor="White" Clicked="cmdNuevaEvaluacion_Clicked" />
+            <Button x:Name="cmdVolver" Text="Volver al Estudiante" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
