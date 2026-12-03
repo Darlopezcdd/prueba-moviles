@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:models="clr-namespace:PruebaMoviles.Models"
+             x:Class="PruebaMoviles.Maestro"
+             Title="Maestro - Carreras">
+    <ScrollView>
+        <VerticalStackLayout Padding="24,16" Spacing="12">
+            <Label
+                Text="GESTIÓN DE CARRERAS"
+                FontSize="24"
+                FontAttributes="Bold"
+                VerticalOptions="Center"
+                HorizontalOptions="Center" />
+
+            <Label Text="Id" />
+            <Entry x:Name="IdEntry" Placeholder="Ingrese el Id de la carrera" Keyboard="Numeric" />
+
+            <Label Text="Carrera" />
+            <Entry x:Name="CarreraEntry" Placeholder="Ingrese el nombre de la carrera" />
+
+            <Label Text="Facultad" />
+            <Entry x:Name="FacultadEntry" Placeholder="Ingrese la facultad (ej. FICA)" />
+
+            <Label Text="Observaciones" />
+            <Entry x:Name="ObservacionesEntry" Placeholder="Ingrese las observaciones" />
+
+            <Button x:Name="cmdLeer" Text="Buscar Carrera y Estudiantes" Clicked="cmdLeerPorCarrera_Clicked" />
+            <Button x:Name="cmdCrear" Text="Crear Carrera" BackgroundColor="#2E7D32" TextColor="White" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Carrera" BackgroundColor="#1565C0" TextColor="White" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Carrera" BackgroundColor="#C62828" TextColor="White" Clicked="cmdBorrar_Clicked" />
+            <Button x:Name="cmdLimpiar" Text="Limpiar Campos" BackgroundColor="#546E7A" TextColor="White" Clicked="cmdLimpiar_Clicked" />
+
+            <Label x:Name="EstudiantesHeaderLabel" Text="Estudiantes de la carrera (0):" FontAttributes="Bold" Margin="0,8,0,0" />
+
+            <CollectionView
+                x:Name="EstudiantesCollectionView"
+                SelectionMode="Single"
+                SelectionChanged="EstudiantesCollectionView_SelectionChanged">
+                <CollectionView.EmptyView>
+                    <Label Text="Sin estudiantes para mostrar." Opacity="0.6" Padding="8" />
+                </CollectionView.EmptyView>
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="models:Estudiante">
+                        <Border Padding="12,8" Margin="0,4" StrokeShape="RoundRectangle 8">
+                            <VerticalStackLayout Spacing="2">
+                                <Label Text="{Binding NombreCompleto}" FontAttributes="Bold" FontSize="16" />
+                                <Label Text="{Binding Resumen}" FontSize="13" Opacity="0.8" />
+                            </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Button x:Name="cmdNuevoEstudiante" Text="+ Nuevo Estudiante" BackgroundColor="#00695C" TextColor="White" Clicked="cmdNuevoEstudiante_Clicked" />
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

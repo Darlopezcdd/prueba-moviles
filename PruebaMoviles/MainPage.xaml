@@ -1,0 +1,48 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="PruebaMoviles.MainPage"
+             Title="Detalle - Estudiante">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,16"
+            Spacing="14">
+
+            <Label
+                Text="GESTIÓN DE ESTUDIANTES"
+                SemanticProperties.HeadingLevel="Level1"
+                FontSize="24"
+                FontAttributes="Bold"
+                HorizontalOptions="Center" />
+
+            <Label Text="Cédula (Clave Primaria)" FontAttributes="Bold" />
+            <Entry x:Name="CedulaEntry" Placeholder="Ingrese la cédula (ej. 1004567890)" Keyboard="Numeric" MaxLength="10" />
+
+            <Label Text="Nombre" />
+            <Entry x:Name="NombreEntry" Placeholder="Ingrese el nombre del estudiante" />
+
+            <Label Text="Apellido" />
+            <Entry x:Name="ApellidoEntry" Placeholder="Ingrese el apellido del estudiante" />
+
+            <Label Text="Semestre (1 - 12)" />
+            <Entry x:Name="SemestreEntry" Placeholder="Ingrese el semestre (ej. 5)" Keyboard="Numeric" />
+
+            <Label Text="Promedio (0 - 10)" />
+            <Entry x:Name="PromedioEntry" Placeholder="Ingrese el promedio (ej. 9.2)" Keyboard="Numeric" />
+
+            <Label Text="Carrera" />
+            <Entry x:Name="CarreraEntry" Placeholder="Ingrese la carrera del estudiante" />
+
+            <Button x:Name="cmdCrear" Text="Insertar Estudiante" BackgroundColor="#2E7D32" TextColor="White" Clicked="cmdCrear_Clicked" />
+            <Button x:Name="cmdLeer" Text="Buscar por Cédula" Clicked="cmdLeer_Clicked" />
+            <Button x:Name="cmdActualizar" Text="Actualizar Estudiante" BackgroundColor="#1565C0" TextColor="White" Clicked="cmdActualizar_Clicked" />
+            <Button x:Name="cmdBorrar" Text="Borrar Estudiante" BackgroundColor="#C62828" TextColor="White" Clicked="cmdBorrar_Clicked" />
+            <Button x:Name="cmdLimpiar" Text="Limpiar Campos" BackgroundColor="#546E7A" TextColor="White" Clicked="cmdLimpiar_Clicked" />
+
+            <Button x:Name="cmdVolver" Text="Volver a la página de Carreras" Clicked="cmdVolver_Clicked" />
+
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>
